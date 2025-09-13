@@ -1,0 +1,127 @@
+<style type="text/css">
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        background-image: url("{% static 'b2.jpg' %}");
+        background-repeat: no-repeat;
+        background-size: cover;
+        font-family: Arial, sans-serif;
+        color: white;
+    }
+
+    .header {
+        background-image: linear-gradient(to right, #00264d, #007acc);
+        color: white;
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+    }
+
+    .header img {
+        width: 60px;
+        height: 70px;
+        float: left;
+        margin: 10px;
+    }
+
+    .nav {
+        background: linear-gradient(to right, #0052cc, #3399ff);
+        padding: 10px;
+        text-align: center;
+    }
+
+    .nav a {
+        color: white;
+        text-decoration: none;
+        padding: 8px 20px;
+        font-weight: 600;
+        border-radius: 20px;
+        transition: background 0.3s ease;
+    }
+
+    .nav a:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+        color: #ffffcc;
+    }
+
+    .box {
+        width: 90%;
+        max-width: 900px;
+        background-color: rgba(0, 0, 0, 0.6);
+        color: white;
+        font-size: 20px;
+        margin: 50px auto;
+        border-radius: 20px;
+        box-shadow: 2px 3px 4px 5px white;
+        padding: 20px;
+    }
+
+    .tb {
+        width: 60%;
+        padding: 5px;
+        margin: 10px;
+    }
+
+    .btn {
+        background-color: darkblue;
+        color: white;
+        padding: 10px;
+        margin: 10px;
+        width: 30%;
+        border-radius: 10px;
+        cursor: pointer;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+        background-color: rgba(255, 255, 255, 0.08);
+        color: white;
+        font-size: 18px;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+        border: 1px solid white;
+    }
+
+    table th, table td {
+        border: 1px solid white;
+        padding: 12px 15px;
+        text-align: center;
+    }
+
+    table th {
+        background-color: rgba(0, 0, 0, 0.6);
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    table tr:nth-child(even) {
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    table tr:hover {
+        background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    table td a {
+        color: #ff9999;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    table td a:hover {
+        color: #ffffff;
+        text-decoration: underline;
+    }
+
+    h1 {
+        text-align: center;
+        text-shadow: 1px 1px 4px black;
+    }
+</style>

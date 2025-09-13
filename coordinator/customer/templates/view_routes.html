@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Route Table</title>
+	<style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+		body {
+			margin: 0px;
+			background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: cover;
+			font-family: Arial, sans-serif;
+			color: white;
+		}
+
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+		body {
+			margin: 0px;
+			background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: 100%;
+		}
+
+		.header {
+			      background-image: linear-gradient(to right, #00264d, #007acc);
+			text-align: center;
+			padding: 10px 10px;
+			color: white;
+			text-shadow: 2px 3px 6px black;
+		}
+
+		.header img {
+			width: 60px;
+			height: 70px;
+			float: left;
+			margin: 5px;
+		}
+
+	       .nav {
+          background: linear-gradient(to right, #0052cc, #3399ff);
+
+  			display: flex;
+  			justify-content: center;
+            flex-wrap: wrap;
+  			gap: 10px;
+  			padding: 5px 0;
+		}
+
+	.nav a {
+  			color: white;
+  			text-decoration: none;
+  			padding: 8px 20px;
+  			font-weight: 60 ```0;
+  			border-radius: 20px;
+  			transition: 0.3s ease;
+  		}
+
+	.nav a:hover {
+  			background: #003d99;
+  			color: white;
+		}
+
+		h1 {
+			color: #fff;
+			text-shadow: 1px 1px 4px #000;
+		}
+
+		table {
+			width: 90%;
+			border-collapse: collapse;
+			background-color: rgba(0, 0, 0, 0.6);
+			color: white;
+			margin: 20px auto;
+			box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+			border: 2px solid white;
+			font-size: 18px;
+		}
+
+		th, td {
+			border: 1px solid white;
+			padding: 12px;
+			text-align: center;
+		}
+
+		tr:nth-child(even) {
+			background-color: rgba(255, 255, 255, 0.1);
+		}
+
+		tr:hover {
+			background-color: rgba(255, 255, 255, 0.2);
+		}
+
+		a {
+			color: #00ccff;
+			text-decoration: none;
+		}
+
+		a:hover {
+			color: #ffff66;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="header">
+		<img src="{% static 'logo3.png' %}">
+		<h1>BUS RAPID TRANSIT SYSTEM</h1>
+	</div>
+
+	<div class="nav">
+	{% include "admin_menu.html" %}
+	</div>
+
+	{% csrf_token %}
+	<center>
+		<h1>Route Table</h1>
+		<table>
+			<tr>
+				<th>Route ID</th>
+				<th>Route Name</th>
+				<th>Start Point</th>
+				<th>End Point</th>
+				<th>Total Distance</th>
+				<th>Estimated Time</th>
+				<th>Delete</th>
+				<th>Select</th>
+			</tr>
+			{% for i in userdict %}
+			<tr>
+				<td>{{ i.route_id }}</td>
+				<td>{{ i.route_name }}</td>
+				<td>{{ i.start_point }}</td>
+				<td>{{ i.end_point }}</td>
+				<td>{{ i.total_distance }}</td>
+				<td>{{ i.estimatedtime }}</td>
+				<td><a href="{% url 'routetable_del' i.id %}">Delete</a></td>
+				<td><a href="{% url 'add_schedule' i.route_id %}">Add Schedule</a></td>
+			</tr>
+			{% endfor %}
+		</table>
+	</center>
+
+</body>
+</html>

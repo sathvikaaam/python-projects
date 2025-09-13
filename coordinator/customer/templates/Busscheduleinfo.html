@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Schedule Form</title>
+	<style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+		body {
+			margin: 0px;
+			background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: 100%;
+			font-family: Arial, sans-serif;
+		}
+
+		.header {
+			background-image: linear-gradient(to bottom, darkblue, dodgerblue);
+			text-align: center;
+			padding: 10px;
+			color: white;
+			text-shadow: 2px 3px 6px black;
+		}
+
+		.header img {
+			width: 60px;
+			height: 70px;
+			float: left;
+			margin: 10px;
+		}
+
+		.nav {
+			background: linear-gradient(to right, #0052cc, #3399ff);
+			text-align: center;
+			padding: 10px;
+		}
+
+		.nav a {
+  			color: white;
+  			text-decoration: none;
+  			padding: 8px 20px;
+  			font-weight: 600;
+  			border-radius: 20px;
+  			transition: 0.3s ease;
+  		}
+		.box {
+			width: 80%;
+			max-width: 500px;
+			margin: 80px auto;
+			background-color: rgba(0, 0, 0, 0.6);
+			padding: 30px;
+			border-radius: 15px;
+			color: white;
+			box-shadow: 0 0 15px white;
+		}
+
+		.tb {
+			width: 100%;
+			padding: 10px;
+			margin: 10px 0;
+			border-radius: 5px;
+			border: none;
+			font-size: 16px;
+		}
+
+		.btn {
+			background-color: darkblue;
+			color: white;
+			padding: 10px;
+			width: 50%;
+			border-radius: 10px;
+			font-size: 16px;
+			cursor: pointer;
+			border: none;
+			margin-top: 20px;
+		}
+
+		.btn:hover {
+			background-color: dodgerblue;
+		}
+
+		table {
+			width: 90%;
+			margin: 30px auto;
+			border-collapse: collapse;
+			background-color: rgba(255, 255, 255, 0.9);
+			color: #333;
+		}
+
+		th, td {
+			border: 1px solid #666;
+			padding: 12px;
+			text-align: center;
+		}
+
+		th {
+			background-color: darkblue;
+			color: white;
+		}
+
+		tr:nth-child(even) {
+			background-color: #f2f2f2;
+		}
+
+		a {
+			color: white;
+			text-decoration: none;
+		}
+	</style>
+</head>
+<body>
+
+	<div class="header">
+		<img src="{% static 'logo3.png' %}">
+		<h1>BUS RAPID TRANSIT SYSTEM</h1>
+	</div>
+
+	<div class="nav">
+	{% include "customer.menu.html" %}
+	</div>
+
+	<form class="box" method="POST">
+		{% csrf_token %}
+		<h2 style="text-align: center;">Schedule Form</h2>
+
+		schedule_id:<input type="text" name="t1" class="tb" value="{{ pid }}" readonly>
+		bus_id:<input type="text" name="t2" class="tb" required>
+		route_id:<input type="text" name="t3" class="tb" required pattern="[a-zA-Z0-9]+">
+		arrival_time:<input type="text" name="t4" class="tb" required pattern="[a-zA-Z0-9: ]+">
+		departure_time:<input type="text" name="t5" class="tb" required pattern="[a-zA-Z0-9: ]+">
+
+		<input type="submit" name="sub" class="btn" value="Submit">
+	</form>
+
+</body>
+</html>
+

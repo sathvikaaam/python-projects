@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+{% load static %}
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bus Rapid Transit</title>
+    <style type="text/css">
+        * {
+            box-sizing: border-box;
+        }
+
+		body {
+			margin: 0px;
+			background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: 100%;
+		}
+
+		.header {
+			      background-image: linear-gradient(to right, #00264d, #007acc);
+			text-align: center;
+			padding: 10px 10px;
+			color: white;
+			text-shadow: 2px 3px 6px black;
+		}
+
+		.header img {
+			width: 60px;
+			height: 70px;
+			float: left;
+			margin: 5px;
+		}
+
+	       .nav {
+          background: linear-gradient(to right, #0052cc, #3399ff);
+
+  			display: flex;
+  			justify-content: center;
+            flex-wrap: wrap;
+  			gap: 10px;
+  			padding: 0px 0;
+		}
+
+	.nav a {
+  			color: white;
+  			text-decoration: none;
+  			padding: 8px 20px;
+  			font-weight: 60 ```0;
+  			border-radius: 20px;
+  			transition: 0.3s ease;
+  		}
+
+	.nav a:hover {
+  			background: #003d99;
+  			color: white;
+		}
+
+
+		.box {
+			width: 85%;
+			max-width: 900px;
+			background-color: rgba(0, 0, 0, 0.6);
+			color: white;
+			font-size: 18px;
+			margin: auto;
+			margin-top: 60px;
+			padding: 20px;
+			border-radius: 20px;
+			box-shadow: 2px 3px 4px 5px white;
+		}
+
+		.box h2 {
+			text-align: center;
+			margin-bottom: 20px;
+		}
+
+		table {
+			width: 100%;
+			border-spacing: 15px;
+		}
+
+		td {
+			padding: 5px;
+		}
+
+		input.tb {
+			width: 100%;
+			padding: 8px;
+			border-radius: 5px;
+			border: none;
+		}
+
+		.btn {
+			background-color: darkblue;
+			color: white;
+			padding: 10px;
+			margin: 20px auto;
+			display: block;
+			width: 30%;
+			border-radius: 10px;
+			text-align: center;
+			cursor: pointer;
+			font-size: 18px;
+		}
+
+		a {
+			color: white;
+			margin: 10px;
+		}
+	</style>
+</head>
+<body>
+
+<div class="header">
+    <img src="{% static 'logo3.png' %}">
+    <h1>BUS RAPID TRANSIT SYSTEM</h1>
+</div>
+
+<div class="nav">
+   {% include "admin_menu.html" %}
+</div>
+
+<form class="box" method="POST">
+    {% csrf_token %}
+    <h2>Route Details</h2>
+    <table>
+        <tr>
+            <td>Route ID:</td>
+            <td><input type="text" name="t1" class="tb" value="{{ pid }}"></td>
+            <td>Route Name:</td>
+            <td><input type="text" name="t2" class="tb"></td>
+        </tr>
+        <tr>
+            <td>Start Point:</td>
+            <td><input type="text" name="t3" class="tb"></td>
+            <td>End Point:</td>
+            <td><input type="text" name="t4" class="tb"></td>
+        </tr>
+        <tr>
+            <td>Total Distance:</td>
+            <td><input type="text" name="t5" class="tb" required pattern="[a-zA-Z0-9]+"></td>
+            <td>Estimated Time:</td>
+            <td><input type="text" name="t6" class="tb"></td>
+        </tr>
+    </table>
+    <div style="text-align: center;">
+        <input type="submit" name="sub" class="btn" value="submit">
+    </div>
+</form>
+
+</body>
+</html>

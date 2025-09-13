@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+{%load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style type="text/css">
+         * { box-sizing:border-box;
+            }
+
+		body{ margin: 0px;
+			 background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: 100%;
+		}
+
+		.header {
+			      background-image: linear-gradient(to right, #00264d, #007acc);
+					margin:0px;
+			      text-align:center;
+		          background-size: 100%;
+		          padding:5px;
+		          color:white;
+		          text-shadow: 2px 3px 6px  black;
+		      }
+
+		 .header img { width:60px;
+		               height:70px;
+		               float:left;
+		               margin:10px; }
+
+
+
+
+
+
+	.nav a {
+  			color: white;
+  			text-decoration: none;
+  			padding: 8px 10px;
+  			font-weight: 600;
+  			border-radius: 10px;
+  			transition: 0.3s ease;
+  		}
+
+	.nav a:hover {
+  			background: #003d99;
+  			color: white;
+		}
+
+
+		.box { display:flex;
+				width:300px;
+				border:2px solid black;
+				background-color:rgba(0, 0, 0, 0.5);
+				flex-direction:column;
+				color:white;
+				font-size:20px;
+				margin:auto;
+				margin-top:100px;
+				align-items:center;
+				border-radius: 20px;
+				box-shadow:2px 3px 4px 5px white; }
+
+		.tb { width:60%;
+			padding:5px;
+			margin:10px; }
+
+		.btn { background-color:darkblue;
+			   color: white;
+			padding:5px;
+			margin:10px;
+			width:30%;
+			border-radius:10px;
+			text-align: center;
+			cursor: pointer;
+			}
+
+		a{ color:white;
+			margin:10px; }
+</style>
+</head>
+<body>
+
+	<div class="header">
+       	    <img src="{% static 'logo3.png' %}">
+       	     <h1> BUS RAPID TRANSIT SYSTEM</h1>
+
+       </div>
+
+
+
+
+	<form class="box" method="POST">
+		{%csrf_token  %}
+		<h2>LOGIN FORM</h2>
+		user name:<input type="text" name="t1" class="tb" required>
+		password:<input type="password" name="t2" class="tb" pattern="[0-9a-zA-Z/s]+">
+		<input type="submit" name="sub" class="btn" value="login">
+		<a href="{% url 'insertuserreg' %}">new user</a>
+		<a href="{% url 'sendmail' %}">forget password?</a>
+		we take emailid as a username
+	</form>
+</body>
+</html>

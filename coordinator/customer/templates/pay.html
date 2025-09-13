@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GymFit Login</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Arial', sans-serif;
+        }
+
+        body {
+            background-image: url("{% static 'sam.jpg' %}"); /* Gym background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 127vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Navbar Styles */
+        .navbar {
+            width: 100%;
+            background: #111;
+            padding: 15px 0;
+            text-align: center;
+            font-size: 20px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: white;
+        }
+
+        nav {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            background: #d32f2f;
+            padding: 10px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: white;
+            margin: 0 20px;
+            font-size: 18px;
+            padding: 8px 16px;
+            border-radius: 5px;
+            transition: background 0.3s;
+        }
+
+        nav a:hover {
+            background: white;
+            color: white;
+        }
+
+        /* Login Box Styles */
+        .login-box {
+            margin-top: 50px;
+            width: 350px;
+            background: rgba(0, 0, 0, 0.6);
+            color: white;
+            text-align: center;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 165, 0, 0.5);
+        }
+
+        .login-box h2 {
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 24px;
+            color: #ffcc00;
+        }
+
+        .input-box {
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .input-box input {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            background: transparent;
+            border: none;
+            border-bottom: 2px solid white;
+            color: white;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-box input:focus {
+            border-bottom: 2px solid #ffcc00;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #ffcc00;
+            color: black;
+            padding: 12px;
+            width: 100%;
+            font-size: 18px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .links {
+            margin-top: 15px;
+        }
+
+        .links a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .links a:hover {
+            text-decoration: underline;
+            color: #ffcc00;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- GymFit Header -->
+    <div class="navbar">GYMFIT</div>
+
+    <!-- Navigation Bar -->
+    <nav>
+        <a href="{% url 'showindex' %}">Home</a>
+
+        <a href="{% url 'userview' %}">Register</a>
+        <a href="{% url 'forgotpassword' %}">Forgot Password?</a>
+    </nav>
+
+    <!-- Login Box -->
+    <div class="login-box">
+
+        <form method="POST">
+           <h2> Payment Completed ...</h2>
+        </form>
+    </div>
+
+</body>
+</html>

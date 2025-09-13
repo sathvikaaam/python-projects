@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+{%load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style type="text/css">
+		* { box-sizing:border-box; }
+
+		body { margin:0px;
+		       padding:0px;
+		      background-size:100%; }
+
+		.header { background-image: linear-gradient(to bottom,darkblue,dodgerblue);
+			      text-align:center;
+		          background-size: 100%;
+		          padding:5px;
+		          color:white;
+
+		          text-shadow: 2px 3px 6px  black;
+		      }
+
+		 .header img { width:60px;
+		               height:70px;
+		               float:left;
+		               margin:5px; }
+
+
+
+
+		 .nav { background-color:orange; }
+
+		 .nav a{ color:black;
+		         text-decoration:none;
+		         padding:5px 15px;
+		         display:inline-block;
+		         font-size:22px; }
+
+		 .nav a:hover { color:white;}
+
+		 .log{ justify-content:left; }
+
+		 .main { display:flex; }
+
+		 .left { flex:70%; }
+                .left img { width:100%;
+                            height:570px; }
+
+
+		 .auto { flex:30%;
+		          background-color:linen;
+		          font-size:20px;
+		          text-align:justify;
+		          padding:20px; }
+
+          .footer { background-color:orange;
+                    color:black;
+                    text-align:center;
+                    padding:4px; }
+	</style>
+</head>
+<body>
+       <div class="header" method="POST">
+       	    <img src="{% static 'logo3.png' %}">
+		   <h1> BUS RAPID TRANSIT SYSTEM</h1>
+
+       </div>
+
+       <div class="nav">
+       	    <a href=""> HOME </a>
+       	    <a href=""> ABOUT US </a>
+		   <a href="{% url 'logcheck' %}">LOGIN </a>
+	   </div>
+
+
+
+       <div class="main">
+
+       	    <div class="left">
+				<img src="{% static 'b1.jpg' %}">
+       	    </div>
+
+       	    <div class="auto">
+       	    	<h3> WELCOME TO BRTS ....</h3>
+       	    <p>
+			Hubli-Dharwad Bus Rapid Transit System (HDBRTS) is a bus rapid transit system built to serve the twin cities of Hubali and Dharwad, located in the North-Western part of Karnataka state in India. Hubballi-Dharwad BRTS (HDBRTS) project is a Government of Karnataka initiative to foster long-term economic growth in the region. The project promotes fast, safe, comfortable, convenient and affordable public transportation between the twin cities and aims to reduce congestion and air pollution in the region.
+			One hundred "Chigari" (ಚಿಗರಿ, meaning "Black buck” in kannada).
+
+		</p>
+
+
+       	    </div>
+
+       </div>
+
+       <div class="footer">
+       	    contact us : sathvikam1125@gmail.com
+       </div>
+</body>
+</html>

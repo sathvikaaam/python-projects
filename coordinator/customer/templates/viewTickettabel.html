@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+{%load static %}
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style type="text/css">
+         * { box-sizing:border-box;
+            }
+
+		body{ margin: 0px;
+			 background-image: url("{% static 'b2.jpg' %}");
+			background-repeat: no-repeat;
+			background-size: 100%;
+		}
+
+		.header { background-image: linear-gradient(to bottom,darkblue,dodgerblue);
+			      text-align:center;
+		          background-size: 100%;
+		          padding:5px;
+		          color:white;
+
+		          text-shadow: 2px 3px 6px  black;
+		      }
+
+		 .header img { width:60px;
+		               height:70px;
+		               float:left;
+		               margin:10px; }
+
+
+
+
+         .nav {background: linear-gradient(to right, #0052cc, #3399ff);}
+
+		 .nav a{ color:black;
+		         text-decoration:none;
+		         padding:1px 5px;
+		         display:inline-block;
+		         font-size:22px; }
+
+		 .nav a:hover { color:white;}
+
+
+		.box { display:flex;
+				width:300px;
+				border:2px solid black;
+				background-color:rgba(0, 0, 0, 0.5);
+				flex-direction:column;
+				color:white;
+				font-size:20px;
+				margin:auto;
+				margin-top:100px;
+				align-items:center;
+				border-radius: 20px;
+				box-shadow:2px 3px 4px 5px white; }
+
+		.tb { width:60%;
+			padding:5px;
+			margin:10px; }
+
+		.btn { background-color:darkblue;
+			   color: white;
+			padding:5px;
+			margin:10px;
+			width:30%;
+			border-radius:10px;
+			text-align: center;
+			cursor: pointer;
+			}
+
+		a{ color:white;
+			margin:10px; }
+</style>
+</head>
+<body>
+
+	<div class="header">
+       	    <img src="{% static 'logo3.png' %}">
+       	     <h1> BUS RAPID TRANSIT SYSTEM</h1>
+
+       </div>
+
+       <div class="nav">
+       	    <a href=""> HOME </a>
+       	    <a href=""> ABOUT US </a>
+       	    <a href=""> VISION  </a>
+       	    <a href=""> CONTACT US </a>
+
+
+       </div>
+      <form class="box" method="POST">
+		{% csrf_token %}
+        <center>
+                <h1>Tickettabel</h1>
+                <table border="2">
+                    <tr>
+                        <td>ticket_id </td>
+                        <td>user_id</td>
+                        <td>stop_id </td>
+                        <td>stopfrom</td>
+                         <td>stopto </td>
+                        <td>payment_status</td>
+                        <td>Delete</td>
+
+                    </tr>
+                {% for i in userdict %}
+
+
+                    <tr>
+                        <td>{{ i.ticket_id}}</td>
+                        <td>{{ i.user_id}} </td>
+                        <td>{{ i.stop_id}} </td>
+                        <td>{{ i.stopfrom }}</td>
+                        <td>{{ i.stopto }}</td>
+                        <td>payment_status</td>
+                        <td><a href="{% url 'tickettabel_del' i.id %}">Delete</a></td>
+                    </tr>
+
+                {% endfor %}
+
+                </table>
+       </center>
+      </form>
+
+
+
+</body>
+</html>
+
+
+
